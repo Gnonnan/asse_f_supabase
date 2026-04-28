@@ -1,0 +1,39 @@
+<div class="container">
+
+    <div>
+        <h2>Nouvelle Réunion</h2>
+
+        <div class="row">
+            <div>
+                <div class="label">Nom De La Réunion</div>
+                <input class="input" type="text" [(ngModel)]="nomReunionInput">
+            </div>
+
+            <label class="audio-link">
+                Téléverser Un Audio
+                <input type="file" accept="audio/*" hidden (change)="showFile($event)">
+            </label>
+          
+            <p class="audio-url" *ngIf="fileName">{{ fileName }}</p>
+        
+        </div>
+        
+        <!-- <div>
+            <div class="label">Ajouter Un Participant</div>
+            <input class="input" type="text" [(ngModel)]="participantInput" (keyup.enter)="addParticipant()"> 
+            <button type="button" class="btn btn-side" (click)="addParticipant()">Ajouter</button>
+            <div class="participants-label">Participants</div>
+            <p style="margin-bottom: 15px; margin-top: 15px;">{{ participantInput }}</p>
+            <ul>
+              <li *ngFor="let p of participants">{{ p }}</li>
+            </ul>
+        </div> -->
+    </div>
+    <p *ngIf=message style="color: red;">{{message}}</p>
+    
+    <div class="footer">    
+        <div class="btn-container">
+          <button class="btn" (click)="sendData()">Next</button>
+        </div>
+    </div>
+</div>

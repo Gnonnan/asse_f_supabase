@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* PANNEAU GAUCHE */
+.left-panel {
+    flex: 1;
+    background-color: #2b3eb1;
+    /* Simulation du grain de l'image originale */
+    background-image: url('/assets/images/Frame_54.png'); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    position: relative;
+}
+
+.logo {
+    font-size: 250px;
+    font-weight: 800;
+    letter-spacing: -10px;
+    /* Effet granuleux sur le texte si désiré */
+}
+
+.footer-nav {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    gap: 30px;
+}
+
+.footer-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.footer-nav a:hover {
+    opacity: 1;
+}
+
+/* PANNEAU DROITE */
+.right-panel {
+    flex: 1;
+    background-color: #f0f2ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: #DDE0FE;
+    font-size: 1rem;
+    color: #555;
+    outline: none;
+}
+
+input::placeholder {
+    color: #8a8fb5;
+}
+
+input:focus {
+    background-color: #d6dbff;
+    box-shadow: 0 0 0 2px #3a51f933;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #3a51f9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #a0a5c0;
+    text-decoration: none;
+    text-align: left;
+}
+
+.btn-submit:hover {
+    background-color: #2b3eb1;
+}
+
+.login-link {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.login-link a {
+    color: #3a51f9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .left-panel {
+        padding: 50px 0;
+        flex: none;
+        height: 300px;
+    }
+    .logo {
+        font-size: 120px;
+    }
+    .footer-nav {
+        display: none; /* Cache les liens en mobile pour épurer */
+    }
+}

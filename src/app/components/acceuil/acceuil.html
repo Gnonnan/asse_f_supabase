@@ -1,0 +1,27 @@
+<div class="main-container">    
+    <main class="content">
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>Optimisez votre temps <br> grâce à <span>Asse.</span> <br> Créer une réunion</h1>
+            </div>
+            <a [routerLink]="['/new-reunion']">
+                <button class="btn-new-meeting">
+                    <i class='bx bx-plus'></i> Nouvelle réunion
+                </button>
+            </a>
+        </section>
+
+        <section id="history" class="history-controls">
+            <h2>Recent</h2>
+        </section>
+
+        <!-- Grille de cartes -->
+        <div class="cards-grid">
+            <app-meeting-preview 
+                *ngFor="let meeting of meetings; trackBy: trackById" 
+                [meeting]="meeting" 
+                (select)="navigate($event)">
+            </app-meeting-preview>
+        </div>
+    </main>
+</div>

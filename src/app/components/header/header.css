@@ -1,0 +1,52 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+header {
+    width: 100%;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    position: fixed;
+    top: 0;
+    z-index: 1;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    background-color: #f0f2ff; /* Fond bleu clair lavande */
+    border: none;
+    border-radius: 8px; /* Coins arrondis */
+    
+    color: #333; /* Couleur de l'icône */
+    font-size: 20px; /* Taille de l'icône */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Effet au survol */
+.icon-btn:hover {
+    background-color: #e2e6ff;
+    color: #3a51f9; /* L'icône devient un peu plus bleue au survol */
+}
+
+/* Effet au clic */
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+.nav-icons {
+    display: flex;
+    gap: 12px; /* Espace entre les boutons */
+    align-items: center;
+}

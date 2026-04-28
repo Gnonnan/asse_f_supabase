@@ -1,0 +1,45 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.sidebar {
+    position: fixed;
+    top: 108px;
+    left: 26px;
+    width: 220px;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.sidebar nav a i {
+    font-size: 20px;
+}
+
+a.active {
+    background-color: #f0f2ff;
+}
+
+a:hover:not(.active) {
+    background-color: #f0f2ff;
+}

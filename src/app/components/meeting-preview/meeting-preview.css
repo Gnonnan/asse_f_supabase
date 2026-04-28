@@ -1,0 +1,26 @@
+.card {
+    background-color: #edefff;
+    padding: 20px;
+    border-radius: 6px;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    background-color: #e8e8e8;
+}
+
+.card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    margin: 0;
+
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    text-align: justify;
+}

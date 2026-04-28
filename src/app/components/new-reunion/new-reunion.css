@@ -1,0 +1,105 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+.container {
+    background-color: #EEF0F6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* height: 70vh; */
+    width: 50%;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    margin-left: 25%;
+    margin-right: 25%;
+    flex: 1;
+    padding: 20px 26px;
+    gap: 40px;
+}
+
+h2 {
+  font-size: 22px;
+  color: #555;
+  margin-bottom: 60px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.input {
+  width: 300px;
+  height: 38px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px;
+  background: white;
+  margin-top: 10px;
+}
+
+.audio-link {
+  color: #4A5CFF;
+  text-decoration: underline;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 22px;
+}
+
+.audio-url {
+  color: #63646c;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 22px;
+}
+
+.participants-label {
+    margin-top: 20px;
+  font-size: 14px;
+  color: #ADADAD;
+  margin-bottom: 5px;
+}
+
+.footer {
+  width: 100%;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.btn-side{
+    margin-left: 60px;
+}
+
+.btn {
+  background-color: #3F51F5;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #555;
+}

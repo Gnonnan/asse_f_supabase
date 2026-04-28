@@ -1,0 +1,33 @@
+<div class="container" *ngIf="rapport">
+    <!-- Header avec le titre et l'icône -->
+    <header class="header">
+        <h1>Rapport</h1>
+        <button class="edit-icon" aria-label="Editer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        </button>
+    </header>
+
+    <!-- Zone de texte -->
+    <main class="content">
+        <ckeditor
+          *ngIf="isBrowser && Editor"
+          [editor]="Editor"
+          [config]="editorConfig"
+          [(ngModel)]="rapport"
+        ></ckeditor>
+        <div *ngIf="isBrowser && !Editor">Initialisation de l'éditeur...</div>
+        <div *ngIf="!isBrowser">Chargement de l'éditeur (serveur)...</div>
+    </main>
+
+    <!-- Pied de page avec boutons -->
+    <footer class="footer">
+        <div class="rigth-btn">
+            <button class="btn btn-exp btn-padding">Exporter</button>
+            <button class="btn btn-next btn-padding" (click)="addMeeting()">Terminer</button>
+        </div>
+    </footer>
+</div>
+
+<div class="container loader" *ngIf="!rapport">
+    Chargement en cours...
+</div>

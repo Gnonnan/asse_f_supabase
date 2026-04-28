@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+body{
+    margin: 0px;
+}
+
+a{
+    text-decoration: none;
+}
+
+/* CKEditor 5 Styles */
+.ck-editor__editable_inline {
+  min-height: 400px;
+  color: black;
+}
