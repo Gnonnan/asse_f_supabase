@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { RenderMode } from '@angular/ssr';
 import { Signin } from './components/signin/signin';
 import { Signup } from './components/signup/signup';
 import { Acceuil } from './components/acceuil/acceuil';
@@ -21,8 +22,8 @@ export const routes: Routes = [
     { path: 'new-reunion', component: NewReunion, canActivate: [authGuard] },
     { path: 'transcription', component: Transcription, canActivate: [authGuard], canDeactivate: [UnsavedChangesGuard] },
     { path: 'report', component: Rapport, canActivate: [authGuard], canDeactivate: [UnsavedChangesGuard] },
-    { path: 'view-meeting/:id', component: ViewMeeting, canActivate: [authGuard] },
-    { path: 'edit-meeting/:id', component: EditMeeting, canActivate: [authGuard] },
+    { path: 'view-meeting/:id', component: ViewMeeting, renderMode: RenderMode.Server, canActivate: [authGuard] } as any,
+    { path: 'edit-meeting/:id', component: EditMeeting, renderMode: RenderMode.Server, canActivate: [authGuard] } as any,
     { path: 'history', component: History, canActivate: [authGuard] },
     { path: 'notif', component: Notif, canActivate: [authGuard] },
 ];
