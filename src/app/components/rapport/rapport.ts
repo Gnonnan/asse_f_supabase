@@ -1,13 +1,12 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { NwRData } from '../../services/shared/nw-r-data';
 import { Gemini } from '../../services/gemini/gemini';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ApiBase } from '../../services/api-base/api-base';
 import { Router } from '@angular/router';
 import { supabase } from '../../supabase.client';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID } from '@angular/core';
-import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+import { CKEditorModule, ChangeEvent } from '@ckeditor/ckeditor5-angular';
 // import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import { FormsModule } from '@angular/forms';
 
@@ -24,6 +23,7 @@ import { FormsModule } from '@angular/forms';
 export class Rapport {
   rapport: string = '';
   isBrowser: boolean;
+  isDropdownOpen: boolean = false;
 
   public Editor: any;
   public editorConfig = {
@@ -52,7 +52,6 @@ export class Rapport {
   constructor(
     private nwrdata: NwRData, 
     private gemini: Gemini,
-    private sanitizer: DomSanitizer,
     private cdr: ChangeDetectorRef,
     private apiBase: ApiBase,
     private router: Router,
@@ -63,9 +62,7 @@ export class Rapport {
 
   ngOnInit() {
     if (this.isBrowser) {
-      console.log('Rapport: Tentative de chargement de CKEditor...');
       import('@ckeditor/ckeditor5-build-classic').then(module => {
-        console.log('Rapport: CKEditor chargé avec succès');
         this.Editor = module.default;
         this.cdr.detectChanges();
       }).catch(err => {
@@ -76,6 +73,7 @@ export class Rapport {
     this.nwrdata.data$.subscribe(data => {
       if (!data || !data.transcriptionText || !data.nom_reunion){
         this.router.navigate(['/new-reunion']);
+        return;
       };
 
       if (data) {
@@ -93,6 +91,81 @@ export class Rapport {
         });
       }
     });
+  }
+
+
+  public onChange({ editor }: ChangeEvent) {
+    this.rapport = editor.getData();
+  }
+
+  toggleDropdown() {
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+  async exportToPDF() {
+    if (!this.isBrowser) return;
+    this.isDropdownOpen = false;
+    
+    try {
+      const { jsPDF } = await import('jspdf');
+      
+      const element = document.createElement('div');
+      element.innerHTML = `
+        <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6; padding: 20px;">
+          <h1 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-bottom: 20px;">
+            ${this.nom_reunion || 'Rapport'}
+          </h1>
+          ${this.rapport}
+        </div>
+      `;
+      element.style.width = '550px';
+      
+      const pdf = new jsPDF('p', 'pt', 'a4');
+      
+      await pdf.html(element, {
+        callback: (doc) => {
+          doc.save(`${this.nom_reunion || 'rapport'}.pdf`);
+        },
+        margin: [40, 40, 40, 40],
+        autoPaging: 'text',
+        x: 0,
+        y: 0,
+        width: 515,
+        windowWidth: 600
+      });
+
+    } catch (error) {
+      console.error('Erreur lors de l\'export PDF:', error);
+      alert('Une erreur est survenue lors de la génération du PDF.');
+    }
+  }
+
+  async exportToWord() {
+    if (!this.isBrowser) return;
+    this.isDropdownOpen = false;
+    
+    try {
+      const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
+            "xmlns:w='urn:schemas-microsoft-com:office:word' "+
+            "xmlns='http://www.w3.org/TR/REC-html40'>"+
+            "<head><meta charset='utf-8'><title>Export Word</title></head><body>";
+      const footer = "</body></html>";
+      const sourceHTML = header + 
+                         `<h1>${this.nom_reunion || 'Rapport'}</h1>` + 
+                         this.rapport + 
+                         footer;
+      
+      const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+      const fileDownload = document.createElement("a");
+      document.body.appendChild(fileDownload);
+      fileDownload.href = source;
+      fileDownload.download = `${this.nom_reunion || 'rapport'}.doc`;
+      fileDownload.click();
+      document.body.removeChild(fileDownload);
+    } catch (error) {
+      console.error('Erreur lors de l\'export Word:', error);
+      alert('Une erreur est survenue lors de la génération du document Word.');
+    }
   }
 
   async addMeeting() {

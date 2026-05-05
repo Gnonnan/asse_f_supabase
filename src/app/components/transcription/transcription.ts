@@ -5,7 +5,7 @@ import { Assembly } from '../../services/assembly/assembly';
 import { Router } from '@angular/router';
 import { Location, CommonModule, isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID } from '@angular/core';
-import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+import { CKEditorModule, ChangeEvent } from '@ckeditor/ckeditor5-angular';
 // Import dynamique utilisé dans ngOnInit pour éviter les erreurs SSR window is not defined
 // import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
@@ -73,6 +73,7 @@ export class Transcription implements OnInit {
     this.nwrdata.data$.subscribe(data => {
       if (!data || !data.audio || !data.nom_reunion){
         this.router.navigate(['/new-reunion']);
+        return;
       };
 
       this.audioFile = data.audio;
@@ -101,12 +102,15 @@ export class Transcription implements OnInit {
     });
   }
 
-  /** Called by TinyMCE when the editor content changes */
-  onEditorChange(content: string) {
-    this.transcription = content;
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = content;
-    this.transcriptionText = tempDiv.textContent || tempDiv.innerText || '';
+  public onEditorChange({ editor }: ChangeEvent) {
+    const data = editor.getData();
+    this.transcription = data;
+    
+    if (typeof document !== 'undefined') {
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = data;
+      this.transcriptionText = tempDiv.textContent || tempDiv.innerText || '';
+    }
   }
 
   sendData() {

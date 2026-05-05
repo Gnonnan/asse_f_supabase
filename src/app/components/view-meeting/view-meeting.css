@@ -69,3 +69,75 @@ button {
     color: #ffffff;
     cursor: pointer;
 }
+
+/* Pied de page et boutons */
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 60px;
+}
+
+.btn-padding{
+    padding: 12px 35px;
+}
+
+.btn-exp {
+    background-color: #9c9c9c; /* Gris bouton retour */
+}
+
+.rigth-btn {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    bottom: 100%; /* S'affiche au-dessus du bouton */
+    right: 0;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+    z-index: 1000;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.dropdown-menu.show {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown-item {
+    color: #4a4a4a;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: #3d4df2;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -14,6 +14,7 @@
           [editor]="Editor"
           [config]="editorConfig"
           [(ngModel)]="transcription"
+          (change)="onEditorChange($event)"
         ></ckeditor>
         <div *ngIf="isBrowser && !Editor">Initialisation de l'éditeur...</div>
         <div *ngIf="!isBrowser">Chargement de l'éditeur (serveur)...</div>

@@ -25,6 +25,9 @@
     "@supabase/supabase-js": "^2.100.1",
     "assemblyai": "^4.29.0",
     "express": "^5.1.0",
+    "html-to-docx": "^1.8.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -33,6 +36,7 @@
     "@angular/cli": "^21.2.5",
     "@angular/compiler-cli": "^21.2.0",
     "@types/express": "^5.0.1",
+    "@types/html-to-docx": "^1.8.1",
     "@types/node": "^20.17.19",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",

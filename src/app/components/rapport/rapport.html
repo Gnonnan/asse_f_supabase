@@ -14,6 +14,7 @@
           [editor]="Editor"
           [config]="editorConfig"
           [(ngModel)]="rapport"
+          (change)="onChange($event)"
         ></ckeditor>
         <div *ngIf="isBrowser && !Editor">Initialisation de l'éditeur...</div>
         <div *ngIf="!isBrowser">Chargement de l'éditeur (serveur)...</div>
@@ -22,7 +23,13 @@
     <!-- Pied de page avec boutons -->
     <footer class="footer">
         <div class="rigth-btn">
-            <button class="btn btn-exp btn-padding">Exporter</button>
+            <div class="dropdown">
+                <button class="btn btn-exp btn-padding" (click)="toggleDropdown()">Exporter</button>
+                <div class="dropdown-menu" [class.show]="isDropdownOpen">
+                    <button class="dropdown-item" (click)="exportToPDF()">Exporter vers PDF</button>
+                    <button class="dropdown-item" (click)="exportToWord()">Exporter vers Word</button>
+                </div>
+            </div>
             <button class="btn btn-next btn-padding" (click)="addMeeting()">Terminer</button>
         </div>
     </footer>
