@@ -62,7 +62,7 @@ a{
 /* PANNEAU DROITE */
 .right-panel {
     flex: 1;
-    background-color: #f0f2ff;
+    background-color: var(--bg-primary);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -76,7 +76,7 @@ a{
 
 h1 {
     font-size: 2rem;
-    color: #333;
+    color: var(--text-primary);
     margin-bottom: 30px;
     font-weight: 700;
 }
@@ -90,9 +90,9 @@ input {
     padding: 15px 20px;
     border: none;
     border-radius: 4px;
-    background-color: #DDE0FE;
+    background-color: var(--input-auth-bg);
     font-size: 1rem;
-    color: #555;
+    color: var(--text-primary);
     outline: none;
 }
 
@@ -101,7 +101,7 @@ input::placeholder {
 }
 
 input:focus {
-    background-color: #d6dbff;
+    background-color: var(--input-auth-focus);
     box-shadow: 0 0 0 2px #3a51f933;
 }
 
@@ -134,6 +134,57 @@ input:focus {
     color: #3a51f9;
     text-decoration: none;
     font-weight: 600;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-input);
+}
+
+.divider:not(:empty)::before {
+    margin-right: .5em;
+}
+
+.divider:not(:empty)::after {
+    margin-left: .5em;
+}
+
+.btn-google {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.btn-google:hover {
+    background-color: var(--bg-card-hover);
+}
+
+.btn-google .google-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
 }
 
 /* RESPONSIVE */

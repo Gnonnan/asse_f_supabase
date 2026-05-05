@@ -7,11 +7,20 @@
 
 .sidebar {
     position: fixed;
-    top: 108px;
-    left: 26px;
+    padding: 68px 16px;
+    top: 0;
+    left: 0;
     width: 220px;
+    height: 100%;
     flex-shrink: 0;
     z-index: 1;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    border-right: 1px solid var(--dropdown-border);
+}
+
+.sidebar.collapsed {
+    width: 60px;
 }
 
 .sidebar nav {
@@ -22,24 +31,84 @@
 
 .sidebar nav a {
     text-decoration: none;
-    color: #333;
-    font-weight: 600;
-    padding: 12px 15px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 13px;
+    padding: 8px 10px;
     border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 12px;
-    transition: 0.3s;
+    transition: background-color 0.3s ease, color 0.3s ease, padding 0.3s ease, justify-content 0.3s ease;
+    white-space: nowrap;
+}
+
+
+
+.sidebar nav a span {
+    opacity: 1;
+}
+
+.sidebar.collapsed nav a span {
+    display: none;
 }
 
 .sidebar nav a i {
     font-size: 20px;
+    min-width: 20px;
+    text-align: center;
 }
 
 a.active {
-    background-color: #f0f2ff;
+    background-color: var(--bg-sidebar-active);
+    color: var(--text-primary) !important;
 }
 
 a:hover:not(.active) {
-    background-color: #f0f2ff;
+    background-color: var(--bg-sidebar-active);
+    color: var(--text-primary) !important;
+}
+
+/* Collapsed state styles: no background color, change icon color instead */
+.sidebar.collapsed nav a.active {
+    background-color: transparent;
+}
+
+.sidebar.collapsed nav a:hover:not(.active) {
+    background-color: transparent;
+}
+
+.sidebar.collapsed nav a.active i {
+    color: var(--accent);
+}
+
+.sidebar.collapsed nav a:hover:not(.active) i {
+    color: var(--accent);
+}
+
+.nav-link-notif {
+    position: relative;
+}
+
+.notif-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff4d4d;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-sidebar);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.sidebar.collapsed .notif-badge {
+    top: 2px;
+    right: 2px;
 }

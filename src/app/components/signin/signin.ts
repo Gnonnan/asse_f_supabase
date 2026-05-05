@@ -40,4 +40,8 @@ export class Signin {
       });
     }
   }
+
+  signInWithGoogle() {
+    this.auth.signInWithGoogle();
+  }
 }

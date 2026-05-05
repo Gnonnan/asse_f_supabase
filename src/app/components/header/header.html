@@ -1,14 +1,70 @@
+<!-- Toast Notification -->
+<div class="toast-notification" *ngIf="passwordSuccess">
+    <i class='bx bx-check-circle'></i>
+    <span>LE MOT DE PASSE A ÉTÉ MODIFIÉ AVEC SUCCÈS</span>
+</div>
+
 <header>
-    <img src="assets/images/logo.png" alt="logo asse">
+    <div class="left-section">
+        <button class="icon-btn2" title="Basculer le menu" (click)="sidebarService.toggleSidebar()">
+            <i class='bx bx-menu'></i>
+        </button>
+    </div>
+    <img class="logo" [src]="isDarkMode ? 'assets/images/logoDark.png' : 'assets/images/logo.png'" alt="logo asse">
     <div class="nav-icons">
         <button class="icon-btn" title="Aide">
             <i class='bx bx-help-circle'></i>
         </button>
-        <button class="icon-btn" title="Mode sombre">
-            <i class='bx bx-moon'></i>
+        <button class="icon-btn" title="Mode sombre" (click)="toggleTheme()">
+            <i class='bx' [ngClass]="isDarkMode ? 'bx-sun' : 'bx-moon'"></i>
         </button>
-        <button class="icon-btn" title="Profil">
-            <i class='bx bx-user'></i>
-        </button>
+        <div class="profile-container">
+            <button class="icon-btn profile-btn" title="Profil" (click)="toggleProfile()">
+                <img *ngIf="userData?.avatar_url" [src]="userData.avatar_url" class="profile-photo" alt="profile" referrerpolicy="no-referrer">
+                <i *ngIf="!userData?.avatar_url" class='bx bx-user'></i>
+            </button>
+            <div class="profile-dropdown" [class.show]="isProfileOpen">
+                <div class="user-info" *ngIf="userData">
+                    <p class="user-name">{{ userData.full_name }}</p>
+                    <p class="user-email">{{ userData.email }}</p>
+                </div>
+                <hr *ngIf="userData">
+                <button class="dropdown-item" (click)="openPasswordModal()">
+                    <i class='bx bx-lock-alt'></i> Modifier le mot de passe
+                </button>
+                <button class="dropdown-item" (click)="logout()">
+                    <i class='bx bx-log-out'></i> Déconnexion
+                </button>
+            </div>
+        </div>
     </div>
 </header>
+
+<!-- Modal Modification Mot de passe -->
+<div class="modal-overlay" *ngIf="isPasswordModalOpen">
+    <div class="modal-content">
+        <button class="close-btn" (click)="closePasswordModal()"><i class='bx bx-x'></i></button>
+        <h2>Modifier le mot de passe</h2>
+        
+        <div class="form-group">
+            <label for="currentPassword">Mot de passe actuel</label>
+            <input type="password" id="currentPassword" [(ngModel)]="currentPassword" placeholder="Entrez votre mot de passe actuel">
+        </div>
+        
+        <div class="form-group">
+            <label for="newPassword">Nouveau mot de passe</label>
+            <input type="password" id="newPassword" [(ngModel)]="newPassword" placeholder="Entrez le nouveau mot de passe">
+        </div>
+        
+        <div class="form-group">
+            <label for="confirmPassword">Confirmer le mot de passe</label>
+            <input type="password" id="confirmPassword" [(ngModel)]="confirmPassword" placeholder="Confirmez le nouveau mot de passe">
+        </div>
+
+        <p class="error-msg" *ngIf="passwordError">{{ passwordError }}</p>
+
+        <button class="submit-btn" [disabled]="isSubmitting" (click)="submitPasswordChange()">
+            {{ isSubmitting ? 'Modification en cours...' : 'Enregistrer' }}
+        </button>
+    </div>
+</div>

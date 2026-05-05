@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Inject, PLATFORM_ID } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiBase } from '../../services/api-base/api-base';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 
@@ -17,6 +17,7 @@ export class ViewMeeting {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private apiBase: ApiBase,
     private cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) private platformId: Object
@@ -27,14 +28,22 @@ export class ViewMeeting {
   meeting: any = null
 
   async ngOnInit() {
-    const id = this.route.snapshot.paramMap.get('id');
+    if (this.isBrowser) {
+      const id = this.route.snapshot.paramMap.get('id');
 
-    this.meeting = await this.apiBase.getMeetingById(id);
-    this.cdr.detectChanges();
+      this.meeting = await this.apiBase.getMeetingById(id);
+      this.cdr.detectChanges();
+    }
   }
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+  editMeeting() {
+    if (this.meeting) {
+      this.router.navigate(['/edit-meeting', this.meeting.id]);
+    }
   }
 
   async exportToPDF() {

@@ -7,18 +7,21 @@
 
 .footer {
     width: 100%;
-    background-color: #c8c8c8;
-    padding: 30px;
+    background-color: var(--bg-footer);
+    padding: 16px;
     display: flex;
     justify-content: center;
     gap: 40px;
     position: fixed;
     bottom: 0;
+    transition: background-color 0.3s ease;
+    z-index: 1;
 }
 
 .footer a {
     text-decoration: none;
-    color: #000;
+    color: var(--text-primary);
     font-weight: 500;
     font-size: 14px;
+    transition: color 0.3s ease;
 }

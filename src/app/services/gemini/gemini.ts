@@ -1,18 +1,22 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { supabase } from '../../supabase.client';
+import { from, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Gemini {
-  private url = 'http://127.0.0.1:8000/report/';
 
-  constructor(private http: HttpClient) {}
+  constructor() {}
 
   getReport(transcript: string) {
-    const formData = new FormData();
-    formData.append('transcript', transcript);
-
-    return this.http.post<any>(this.url, formData, {responseType: 'json'});
+    return from(supabase.functions.invoke('generate-report', {
+      body: { transcript },
+    })).pipe(
+      map(response => {
+        if (response.error) throw response.error;
+        return response.data;
+      })
+    );
   }
 }

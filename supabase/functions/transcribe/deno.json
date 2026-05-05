@@ -1,0 +1,10 @@
+{
+  "imports": {
+    "assemblyai": "npm:assemblyai@^4.29.0",
+    "@google/generative-ai": "npm:@google/generative-ai@^0.21.0"
+  },
+  "compilerOptions": {
+    "allowJs": true,
+    "lib": ["deno.window", "deno.ns"]
+  }
+}

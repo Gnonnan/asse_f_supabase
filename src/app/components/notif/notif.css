@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.notif-container {
+    background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 50%;
+    margin: 80px auto;
+    padding: 20px 26px;
+    transition: background-color 0.3s ease;
+}
+
+.notif-header {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--dropdown-border);
+}
+
+.notif-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-right: 5%;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.notif-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.notif-item:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+}
+
+.notif-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--text-secondary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.notif-content {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-message {
+    color: var(--text-primary);
+    font-size: 15px;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.notif-date {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.notif-status {
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    margin-left: 12px;
+    margin-inline: 20px;
+}
+
+@media (max-width: 768px) {
+    .notif-container {
+        width: 90%;
+        margin-top: 60px;
+    }
+}

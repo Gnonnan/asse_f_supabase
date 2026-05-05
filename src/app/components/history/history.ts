@@ -1,8 +1,8 @@
-import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
 import { MeetingPreview } from "../meeting-preview/meeting-preview";
 import { ApiBase } from '../../services/api-base/api-base';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -39,11 +39,14 @@ export class History {
   constructor(
     private apiBase: ApiBase,
     private cdr: ChangeDetectorRef,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
   ){}
 
   ngOnInit(): void {
-    this.loadMeetings();
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadMeetings();
+    }
   }
 
   async loadMeetings(): Promise<void> {

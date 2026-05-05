@@ -1,9 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-meeting-preview',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './meeting-preview.html',
   styleUrl: './meeting-preview.css',
 })
@@ -13,6 +14,8 @@ export class MeetingPreview {
     id: any;
     title: string;
     report_text: string;
+    created_at?: string;
+    updated_at?: string;
   };
 
   @Output() select = new EventEmitter<any>();

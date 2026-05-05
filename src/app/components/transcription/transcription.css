@@ -6,7 +6,7 @@
 }
 
 .container {
-    background-color: #EEF0F6;
+    background-color: var(--bg-primary);
     display: flex;
     flex-direction: column;
     min-height: 70vh;
@@ -17,6 +17,7 @@
     margin-right: 25%;
     flex: 1;
     padding: 20px 26px;
+    transition: background-color 0.3s ease;
 }
 
 /* Titre et icône */
@@ -28,27 +29,29 @@
 
 .header h1 {
     font-size: 32px;
-    color: #4a4a4a;
+    color: var(--text-secondary);
     font-weight: bold;
+    transition: color 0.3s ease;
 }
 
 .edit-icon {
     width: 24px;
     height: 24px;
     margin-left: 15px;
-    color: #3d4df2; /* Bleu de l'icône */
+    color: var(--accent); /* Bleu de l'icône */
     cursor: pointer;
 }
 
 /* Texte */
 .content {
     width: 100%;
-    color: #555555;
+    color: var(--text-secondary);
     line-height: 1.4;
     font-size: 15px;
     margin-bottom: 80px;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    transition: color 0.3s ease;
 }
 
 .content p {
@@ -86,7 +89,7 @@ button {
 }
 
 .btn-next {
-    background-color: #3d4df2; /* Bleu bouton next */
+    background-color: var(--accent); /* Bleu bouton next */
     min-width: 120px;
 }
 

@@ -1,6 +1,8 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { NwRData } from '../../services/shared/nw-r-data';
 import { Gemini } from '../../services/gemini/gemini';
+import { NotificationService } from '../../services/notification/notification.service';
+import { MeetingProcessorService } from '../../services/meeting-processor/meeting-processor.service';
 import { ApiBase } from '../../services/api-base/api-base';
 import { Router } from '@angular/router';
 import { supabase } from '../../supabase.client';
@@ -52,6 +54,8 @@ export class Rapport {
   constructor(
     private nwrdata: NwRData, 
     private gemini: Gemini,
+    private notificationService: NotificationService,
+    private processor: MeetingProcessorService,
     private cdr: ChangeDetectorRef,
     private apiBase: ApiBase,
     private router: Router,
@@ -70,27 +74,32 @@ export class Rapport {
       });
     }
 
-    this.nwrdata.data$.subscribe(data => {
-      if (!data || !data.transcriptionText || !data.nom_reunion){
-        this.router.navigate(['/new-reunion']);
-        return;
-      };
+    this.processor.report$.subscribe(text => {
+      this.rapport = text;
+      this.cdr.detectChanges();
+    });
 
-      if (data) {
-        this.transcriptionText = data.transcriptionText;
-        this.nom_reunion = data.nom_reunion;
-
-        this.gemini.getReport(data.transcriptionText).subscribe({
-          next: res => {
-            this.rapport = res.report;
-            this.cdr.detectChanges();
-          },
-          error: err => {
-            console.error(err);
-          }
-        });
+    this.processor.transcription$.subscribe(text => {
+      this.transcriptionText = text;
+      this.cdr.detectChanges();
+      
+      // Auto-start report if transcription is available and report is empty
+      if (text && !this.rapport && this.processor.currentStatus === 'idle') {
+        this.processor.generateReport(text as string);
       }
     });
+
+    this.processor.status$.subscribe(status => {
+      // We can use a local isLoading if needed
+      this.cdr.detectChanges();
+    });
+
+    this.nom_reunion = this.processor.currentMeetingName;
+    this.participants = this.processor.currentParticipants;
+
+    if (!this.nom_reunion && !this.rapport) {
+      this.router.navigate(['/new-reunion']);
+    }
   }
 
 
@@ -194,13 +203,7 @@ export class Rapport {
   }
 
   canDeactivate(): boolean {
-    if (this.allowNavigation) {
-      return true;
-    }
-    if (typeof window !== 'undefined') {
-      return confirm("Voulez-vous vraiment quitter cette page ?");
-    }
-    return true;
+    return true; // Background processing enabled
   }
 
   ngOnDestroy(): void {

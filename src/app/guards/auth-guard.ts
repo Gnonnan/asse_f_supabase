@@ -1,7 +1,7 @@
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CanActivateFn, Router } from '@angular/router';
-import { supabase } from '../supabase.client';
+import { Auth } from '../services/auth/auth';
 import { CanDeactivate } from '@angular/router';
 
 export interface CanComponentDeactivate {
@@ -19,18 +19,19 @@ export const authGuard: CanActivateFn = async () => {
 
   const router = inject(Router);
   const platformId = inject(PLATFORM_ID);
+  const auth = inject(Auth);
 
   // BLOQUE SSR
   if (!isPlatformBrowser(platformId)) {
     return true; // ou false selon ton besoin
   }
 
-  const { data } = await supabase.auth.getSession();
+  const session = await auth.waitForSession();
 
-  if (data.session) {
+  if (session) {
     return true;
   }
 
-  router.navigate(['/login']);
+  router.navigate(['/signin']);
   return false;
 };

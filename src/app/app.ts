@@ -22,9 +22,6 @@ import { createClient } from '@supabase/supabase-js'
 export class App {
   protected readonly title = signal('asse_f_supabase');
 
-  // Create a single supabase client for interacting with your database
-  supabase = createClient('https://skdotkcmaqmugfscflaf.supabase.co', 'sb_publishable__GC4u-eyO6Bpm3JrdNsK5w_IOvntu21')
-
   showLayout = true;
 
   constructor(private router: Router, private route: ActivatedRoute) {

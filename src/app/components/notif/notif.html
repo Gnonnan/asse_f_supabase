@@ -1,0 +1,26 @@
+<div class="notif-container">
+    <header class="notif-header">
+        <h2>Notifications</h2>
+    </header>
+
+    <main class="notif-list">
+        <div *ngIf="(notifications$ | async)?.length === 0" class="empty-state">
+            <i class='bx bx-bell-off'></i>
+            <p>Aucune notification pour le moment.</p>
+        </div>
+
+        <div *ngFor="let notif of (notifications$ | async)" 
+             class="notif-item" 
+             [class.unread]="!notif.is_read"
+             (click)="markAsRead(notif)">
+            <div class="notif-icon">
+                <i class='bx' [ngClass]="getIcon(notif.type)"></i>
+            </div>
+            <div class="notif-content">
+                <p class="notif-message">{{ notif.message }}</p>
+                <span class="notif-date">{{ notif.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <div class="notif-status" *ngIf="!notif.is_read"></div>
+        </div>
+    </main>
+</div>

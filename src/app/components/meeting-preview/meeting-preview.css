@@ -1,19 +1,20 @@
 .card {
-    background-color: #edefff;
+    background-color: var(--bg-card);
     padding: 20px;
     border-radius: 6px;
-    transition: transform 0.2s;
+    transition: transform 0.2s, background-color 0.3s ease;
     cursor: pointer;
+    border: 1px solid var(--border-card);
 }
 
 .card:hover {
-    background-color: #e8e8e8;
+    background-color: var(--bg-card-hover);
 }
 
 .card h3 {
     font-size: 14px;
     font-weight: 600;
-    color: #666;
+    color: var(--text-card);
     margin: 0;
 
 }
@@ -21,6 +22,18 @@
 .card p {
     font-size: 14px;
     line-height: 1.6;
-    color: #666;
+    color: var(--text-card);
     text-align: justify;
+}
+
+.card-footer {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-card);
+}
+
+.modified-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
 }

@@ -22,25 +22,36 @@ export class Auth {
     return await supabase.auth.signOut();
   }
 
+  async updatePassword(newPassword: string, currentPassword?: string) {
+    return await supabase.auth.updateUser({
+      password: newPassword,
+      current_password: currentPassword
+    });
+  }
+
 
   async getUser() {
     const { data } = await supabase.auth.getUser();
     return data.user;
   }
 
-  getCurrentSession() {
-    return supabase.auth.getSession();
+  async signInWithGoogle() {
+    return await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin + '/acceuil'
+      }
+    });
   }
 
-  /*async logout() {
-    await this.auth.signOut();
-    this.router.navigate(['/login']);
-  }*/
-
-  isAuthenticated(session: any): boolean {
-    return !!session?.session?.access_token;
+  getUserMetadata(user: any) {
+    if (!user) return null;
+    return {
+      full_name: user.user_metadata?.full_name || user.user_metadata?.name || '',
+      avatar_url: user.user_metadata?.avatar_url || user.user_metadata?.picture || '',
+      email: user.email
+    };
   }
-
 
   async waitForSession() {
     let session = null;

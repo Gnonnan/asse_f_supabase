@@ -1,3 +1,11 @@
 <div class="card" (click)="onClick()">
     <h3>{{ meeting.title }}</h3>
+    <div class="card-footer">
+        <span class="modified-label" *ngIf="meeting.updated_at && meeting.updated_at !== meeting.created_at">
+            Modifié le {{ meeting.updated_at | date:'dd/MM/yyyy' }} à {{ meeting.updated_at | date:'HH:mm' }}
+        </span>
+        <span class="modified-label" *ngIf="!meeting.updated_at || meeting.updated_at === meeting.created_at">
+            Le {{ meeting.created_at | date:'dd/MM/yyyy' }} à {{ meeting.created_at | date:'HH:mm' }}
+        </span>
+    </div>
 </div>

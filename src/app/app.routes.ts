@@ -10,6 +10,8 @@ import { authGuard, UnsavedChangesGuard } from './guards/auth-guard';
 import { Rapport } from './components/rapport/rapport';
 import { ViewMeeting } from './components/view-meeting/view-meeting';
 import { History } from './components/history/history';
+import { EditMeeting } from './components/edit-meeting/edit-meeting';
+import { Notif } from './components/notif/notif';
 
 export const routes: Routes = [
     { path: '', component: Signup, data: { hideLayout: true } },
@@ -20,5 +22,7 @@ export const routes: Routes = [
     { path: 'transcription', component: Transcription, canActivate: [authGuard], canDeactivate: [UnsavedChangesGuard] },
     { path: 'report', component: Rapport, canActivate: [authGuard], canDeactivate: [UnsavedChangesGuard] },
     { path: 'view-meeting/:id', component: ViewMeeting, canActivate: [authGuard] },
+    { path: 'edit-meeting/:id', component: EditMeeting, canActivate: [authGuard] },
     { path: 'history', component: History, canActivate: [authGuard] },
+    { path: 'notif', component: Notif, canActivate: [authGuard] },
 ];

@@ -1,19 +1,23 @@
-<aside class="sidebar">
+<aside class="sidebar" [class.collapsed]="sidebarService.isCollapsed">
    <nav>
       <a [routerLink]="['/acceuil']" routerLinkActive="active">
-        <i class='bx bx-home-alt-2'></i> Accueil
+        <i class='bx bx-home-alt-2'></i> <span>Accueil</span>
       </a>
   
       <a [routerLink]="['/new-reunion']" routerLinkActive="active">
-        <i class='bx bx-plus-circle'></i> Nouvelle Réunion
+        <i class='bx bx-plus-circle'></i> <span>Nouvelle Réunion</span>
       </a>
   
       <a [routerLink]="['/history']" routerLinkActive="active">
-        <i class='bx bx-time-five'></i> Historique
+        <i class='bx bx-time-five'></i> <span>Historique</span>
       </a>
   
-      <a [routerLink]="['/notif']" routerLinkActive="active">
-        <i class='bx bx-bell'></i> Notifications
+      <a [routerLink]="['/notif']" routerLinkActive="active" class="nav-link-notif">
+        <i class='bx bx-bell'></i> 
+        <span>Notifications</span>
+        <span class="notif-badge" *ngIf="(notificationService.unreadCount$ | async) || 0 > 0">
+          {{ notificationService.unreadCount$ | async }}
+        </span>
       </a>
     </nav>
 </aside>

@@ -1,18 +1,29 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { supabase } from '../../supabase.client';
+import { from, map, switchMap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Assembly {
-  private url = 'http://127.0.0.1:8000/transcribe/';
 
-  constructor(private http: HttpClient) {}
+  constructor() {}
 
   sendAudio(file: File) {
-    const formData = new FormData();
-    formData.append('audio', file);
+    const filePath = `transcribe/${Date.now()}_${file.name}`;
 
-    return this.http.post<any>(this.url, formData);
+    return from(supabase.storage.from('meetings').upload(filePath, file)).pipe(
+      switchMap(uploadRes => {
+        if (uploadRes.error) throw uploadRes.error;
+        
+        return from(supabase.functions.invoke('transcribe', {
+          body: { filePath: uploadRes.data.path },
+        }));
+      }),
+      map(response => {
+        if (response.error) throw response.error;
+        return response.data;
+      })
+    );
   }
 }

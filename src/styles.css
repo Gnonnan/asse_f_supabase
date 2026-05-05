@@ -1,13 +1,83 @@
-body{
-    margin: 0px;
+/* ===== LIGHT MODE (default) ===== */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #EEF0F6;
+    --bg-card: #edefff;
+    --bg-card-hover: #e8e8e8;
+    --bg-sidebar-active: #f0f2ff;
+    --bg-input: #f0f2ff;
+    --bg-input-focus: #d6dbff;
+    --bg-footer: #c8c8c8;
+
+    --text-primary: #333333;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --text-card: #666666;
+
+    --border-card: transparent;
+    --border-input: #ccc;
+
+    --accent: #3448F9;
+
+    --dropdown-bg: #ffffff;
+    --dropdown-border: #ddd;
+    --dropdown-hover: #f5f5f5;
+    --shadow-dropdown: rgba(0, 0, 0, 0.1);
+
+    --icon-btn-bg: #f0f2ff;
+    --icon-btn-hover: #e2e6ff;
+
+    --input-auth-bg: #DDE0FE;
+    --input-auth-focus: #d6dbff;
 }
 
-a{
+/* ===== DARK MODE ===== */
+body.dark-mode {
+    --bg-primary: #0d0f1a;
+    --bg-secondary: #151829;
+    --bg-card: #1c1f3a;
+    --bg-card-hover: #252850;
+    --bg-sidebar-active: #1c1f3a;
+    --bg-input: #1c1f3a;
+    --bg-input-focus: #252850;
+    --bg-footer: #000000;
+
+    --text-primary: #e8e8ec;
+    --text-secondary: #a0a3b5;
+    --text-muted: #6b6e82;
+    --text-card: #c0c3d5;
+
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-input: rgba(255, 255, 255, 0.1);
+
+    --accent: #3448F9;
+
+    --dropdown-bg: #1c1f3a;
+    --dropdown-border: rgba(255, 255, 255, 0.08);
+    --dropdown-hover: #252850;
+    --shadow-dropdown: rgba(0, 0, 0, 0.4);
+
+    --icon-btn-bg: #1c1f3a;
+    --icon-btn-hover: #252850;
+
+    --input-auth-bg: #1c1f3a;
+    --input-auth-focus: #252850;
+}
+
+/* ===== GLOBAL RESETS ===== */
+body {
+    margin: 0px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
     text-decoration: none;
 }
 
 /* CKEditor 5 Styles */
 .ck-editor__editable_inline {
-  min-height: 400px;
-  color: black;
+    min-height: 400px;
+    color: var(--text-primary);
 }

@@ -48,4 +48,8 @@ export class Signup {
       });
     }
   }
+
+  signInWithGoogle() {
+    this.auth.signInWithGoogle();
+  }
 }

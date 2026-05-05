@@ -1,0 +1,24 @@
+<div class="edit-container" *ngIf="meeting">
+    <header class="edit-header">
+        <h1>Modifier le rapport : {{ meeting.title }}</h1>
+        <div class="header-actions">
+            <button class="btn btn-secondary" (click)="cancel()">Annuler</button>
+            <button class="btn btn-primary" [disabled]="isSaving" (click)="saveChanges()">
+                {{ isSaving ? 'Enregistrement...' : 'Enregistrer' }}
+            </button>
+        </div>
+    </header>
+
+    <main class="edit-content">
+        <div *ngIf="Editor" class="editor-wrapper">
+            <ckeditor 
+                [editor]="Editor" 
+                [config]="editorConfig" 
+                [(ngModel)]="reportContent">
+            </ckeditor>
+        </div>
+        <div *ngIf="!Editor" class="loader">
+            Chargement de l'éditeur...
+        </div>
+    </main>
+</div>

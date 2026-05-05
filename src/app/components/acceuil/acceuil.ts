@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { MeetingPreview } from "../meeting-preview/meeting-preview";
 import { ApiBase } from '../../services/api-base/api-base';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 
@@ -21,15 +21,18 @@ export class Acceuil implements OnInit{
   constructor(
     private apiBase: ApiBase,
     private cdr: ChangeDetectorRef,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
   ){}
 
   async ngOnInit() {
-    try {
-      this.meetings = await this.apiBase.getMeetingsOrder();
-      this.cdr.detectChanges();
-    } catch (error) {
-      console.error(error);
+    if (isPlatformBrowser(this.platformId)) {
+      try {
+        this.meetings = await this.apiBase.getMeetingsOrder();
+        this.cdr.detectChanges();
+      } catch (error) {
+        console.error(error);
+      }
     }
   }
 

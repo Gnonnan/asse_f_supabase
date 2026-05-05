@@ -2,6 +2,8 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NwRData } from '../../services/shared/nw-r-data';
 import { Assembly } from '../../services/assembly/assembly';
+import { NotificationService } from '../../services/notification/notification.service';
+import { MeetingProcessorService } from '../../services/meeting-processor/meeting-processor.service';
 import { Router } from '@angular/router';
 import { Location, CommonModule, isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID } from '@angular/core';
@@ -50,6 +52,8 @@ export class Transcription implements OnInit {
   constructor(
     private nwrdata: NwRData,
     private assembly: Assembly,
+    private notificationService: NotificationService,
+    private processor: MeetingProcessorService,
     private cdr: ChangeDetectorRef,
     private router: Router,
     private location: Location,
@@ -70,36 +74,28 @@ export class Transcription implements OnInit {
       });
     }
 
-    this.nwrdata.data$.subscribe(data => {
-      if (!data || !data.audio || !data.nom_reunion){
-        this.router.navigate(['/new-reunion']);
-        return;
-      };
-
-      this.audioFile = data.audio;
-
-      this.isLoading = true;
-      this.assembly.sendAudio(this.audioFile!).subscribe({
-        next: res => {
-          this.transcription = res.transcription;
-
-          const tempDiv = document.createElement('div');
-          tempDiv.innerHTML = res.transcription;
-          this.transcriptionText = tempDiv.textContent || tempDiv.innerText || '';
-          this.nom_reunion = data.nom_reunion;
-          this.participants = data.participants;
-          this.audio = data.audio;
-
-          this.isLoading = false;
-          this.cdr.detectChanges();
-        },
-        error: err => {
-          console.error(err);
-          this.isLoading = false;
-        }
-      });
-
+    this.processor.transcription$.subscribe(text => {
+      this.transcription = text;
+      if (text && typeof document !== 'undefined') {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = text;
+        this.transcriptionText = tempDiv.textContent || tempDiv.innerText || '';
+      }
+      this.cdr.detectChanges();
     });
+
+    this.processor.status$.subscribe(status => {
+      this.isLoading = (status === 'transcribing');
+      this.cdr.detectChanges();
+    });
+
+    this.nom_reunion = this.processor.currentMeetingName;
+    this.participants = this.processor.currentParticipants;
+    this.audio = this.processor.currentAudioFile;
+
+    if (!this.nom_reunion && !this.transcription) {
+      this.router.navigate(['/new-reunion']);
+    }
   }
 
   public onEditorChange({ editor }: ChangeEvent) {
@@ -121,13 +117,7 @@ export class Transcription implements OnInit {
   }
 
   canDeactivate(): boolean {
-    if (this.allowNavigation) {
-      return true;
-    }
-    if (typeof window !== 'undefined') {
-      return confirm("Voulez-vous vraiment quitter cette page ?");
-    }
-    return true;
+    return true; // Background processing is enabled
   }
 
   goBack() {
