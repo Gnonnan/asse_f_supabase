@@ -31,6 +31,8 @@ Deno.serve(async (req: Request) => {
       throw new Error('ASSEMBLYAI_API_KEY is not configured')
     }
 
+    alert("Statut: planifié")
+
     const client = new AssemblyAI({ apiKey })
 
     // 1. Générer un URL signé pour AssemblyAI
@@ -44,6 +46,7 @@ Deno.serve(async (req: Request) => {
       throw new Error(`Error generating signed URL: ${signedUrlError.message}`)
     }
 
+
     console.log('[Transcribe] Starting transcription from URL...')
     const transcript = await client.transcripts.transcribe({
       audio: signedUrlData.signedUrl,
@@ -53,11 +56,15 @@ Deno.serve(async (req: Request) => {
       speaker_labels: true,
     })
 
+    alert("Statut: en cours")
+    
     console.log(`[Transcribe] Transcription status: ${transcript.status}`)
 
     if (transcript.status === 'error') {
       throw new Error(`AssemblyAI Error: ${transcript.error}`)
     }
+
+
 
     // 2. Formatter la transcription
     let formattedTranscription = ""
