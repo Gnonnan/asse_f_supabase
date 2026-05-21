@@ -1,0 +1,84 @@
+<div class="main-container">
+    <main class="content">
+        <!-- Header -->
+        <section class="page-header">
+            <h2>Dossiers</h2>
+            <button class="btn-create" (click)="toggleCreateInput()">
+                <i class='bx' [ngClass]="showCreateInput ? 'bx-x' : 'bx-plus'"></i>
+                {{ showCreateInput ? 'Annuler' : 'Nouveau dossier' }}
+            </button>
+        </section>
+
+        <!-- Create folder input -->
+        <div class="create-folder-bar" *ngIf="showCreateInput">
+            <div class="create-input-group">
+                <i class='bx bx-folder-plus'></i>
+                <input 
+                    type="text" 
+                    [(ngModel)]="newFolderName" 
+                    placeholder="Nom du dossier..."
+                    (keyup.enter)="createFolder()"
+                    autofocus>
+                <button class="btn-confirm" (click)="createFolder()" [disabled]="isCreating || !newFolderName.trim()">
+                    <i class='bx bx-check'></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" *ngIf="folders.length === 0">
+            <i class='bx bx-folder-open'></i>
+            <p>Aucun dossier pour le moment</p>
+            <span>Créez un dossier pour organiser vos réunions</span>
+        </div>
+
+        <!-- Folders grid -->
+        <div class="folders-grid" *ngIf="folders.length > 0">
+            <div class="folder-card" *ngFor="let folder of folders">
+                <!-- Normal display -->
+                <div class="folder-content" *ngIf="editingFolderId !== folder.id && deletingFolderId !== folder.id" (click)="openFolder(folder.id)">
+                    <div class="folder-icon">
+                        <i class='bx bx-folder'></i>
+                    </div>
+                    <div class="folder-info">
+                        <h3>{{ folder.name }}</h3>
+                        <span class="folder-date">{{ formatDate(folder.created_at) }}</span>
+                    </div>
+                    <div class="folder-actions" (click)="$event.stopPropagation()">
+                        <button class="btn-action" title="Renommer" (click)="startRename(folder)">
+                            <i class='bx bx-edit-alt'></i>
+                        </button>
+                        <button class="btn-action btn-danger" title="Supprimer" (click)="confirmDelete(folder.id)">
+                            <i class='bx bx-trash'></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rename mode -->
+                <div class="folder-edit" *ngIf="editingFolderId === folder.id">
+                    <input 
+                        type="text" 
+                        [(ngModel)]="editingFolderName" 
+                        (keyup.enter)="confirmRename(folder.id)"
+                        (keyup.escape)="cancelRename()"
+                        autofocus>
+                    <button class="btn-confirm" (click)="confirmRename(folder.id)">
+                        <i class='bx bx-check'></i>
+                    </button>
+                    <button class="btn-cancel" (click)="cancelRename()">
+                        <i class='bx bx-x'></i>
+                    </button>
+                </div>
+
+                <!-- Delete confirmation -->
+                <div class="folder-delete-confirm" *ngIf="deletingFolderId === folder.id">
+                    <p>Supprimer <strong>{{ folder.name }}</strong> ?</p>
+                    <div class="delete-actions">
+                        <button class="btn-delete-yes" (click)="deleteFolder(folder.id)">Oui, supprimer</button>
+                        <button class="btn-delete-no" (click)="cancelDelete()">Annuler</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,6 +1,9 @@
 <div class="edit-container" *ngIf="meeting">
     <header class="edit-header">
-        <h1>Modifier le rapport : {{ meeting.title }}</h1>
+        <div class="header-title-group">
+            <h1>Modifier : </h1>
+            <input type="text" class="title-input" [(ngModel)]="meeting.title" placeholder="Titre de la réunion" />
+        </div>
         <div class="header-actions">
             <button class="btn btn-secondary" (click)="cancel()">Annuler</button>
             <button class="btn btn-primary" [disabled]="isSaving" (click)="saveChanges()">

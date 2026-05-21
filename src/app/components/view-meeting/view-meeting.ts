@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, Inject, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiBase } from '../../services/api-base/api-base';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
 
 @Component({
   selector: 'app-view-meeting',
@@ -14,12 +14,14 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 export class ViewMeeting {
   isBrowser: boolean;
   isDropdownOpen: boolean = false;
+  isMoreDropdownOpen: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private apiBase: ApiBase,
     private cdr: ChangeDetectorRef,
+    private location: Location,
     @Inject(PLATFORM_ID) private platformId: Object
   ){
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -38,12 +40,22 @@ export class ViewMeeting {
 
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
+    if (this.isDropdownOpen) this.isMoreDropdownOpen = false;
+  }
+
+  toggleMoreDropdown() {
+    this.isMoreDropdownOpen = !this.isMoreDropdownOpen;
+    if (this.isMoreDropdownOpen) this.isDropdownOpen = false;
   }
 
   editMeeting() {
     if (this.meeting) {
       this.router.navigate(['/edit-meeting', this.meeting.id]);
     }
+  }
+
+  goBack() {
+    this.router.navigate(['/my-meetings']);
   }
 
   async exportToPDF() {

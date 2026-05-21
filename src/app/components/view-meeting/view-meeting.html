@@ -1,29 +1,45 @@
 @if (meeting) {
     <div class="container">
-        <!-- Header avec le titre et l'icône -->
-        <header class="header">
-            <h1>{{meeting.title}}</h1>
-            <button class="edit-icon" aria-label="Editer" (click)="editMeeting()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        <!-- Barre d'actions en haut -->
+        <div class="top-actions">
+            <button class="btn-back" (click)="goBack()" title="Retour">
+                <i class='bx bx-arrow-back'></i>
             </button>
-        </header>
+        </div>
 
-        <!-- Zone de texte -->
-        <main class="content">
-            <div [innerHTML]= meeting.report_text></div>
-        </main>
+        <!-- Header avec le titre, retour et actions -->
+        <header class="header">
+            <div class="header-left">
+                <h1>{{meeting.title}}</h1>
+            </div>
 
-        <!-- Pied de page avec boutons -->
-        <footer class="footer">
-            <div class="rigth-btn">
+            <div class="header-right">
                 <div class="dropdown">
-                    <button class="btn btn-exp btn-padding" (click)="toggleDropdown()">Exporter</button>
+                    <button class="btn-icon-export" (click)="toggleDropdown()" title="Exporter le rapport">
+                        <i class='bx bx-export'></i>
+                    </button>
                     <div class="dropdown-menu" [class.show]="isDropdownOpen">
                         <button class="dropdown-item" (click)="exportToPDF()">Exporter vers PDF</button>
                         <button class="dropdown-item" (click)="exportToWord()">Exporter vers Word</button>
                     </div>
                 </div>
+
+                <div class="dropdown">
+                    <button class="btn-icon-export" (click)="toggleMoreDropdown()" title="Plus d'options">
+                        <i class='bx bx-dots-vertical-rounded'></i>
+                    </button>
+                    <div class="dropdown-menu" [class.show]="isMoreDropdownOpen">
+                        <button class="dropdown-item" (click)="editMeeting()">Modifier le rapport</button>
+                        <button class="dropdown-item" (click)="editMeeting()">Modifier le titre du rapport</button>
+                    </div>
+                </div>
             </div>
-        </footer>
+        </header>
+
+        <!-- Zone de texte -->
+        <main class="content">
+            <div style="text-align: justify;" [innerHTML]="meeting.report_text"></div>
+        </main>
+
     </div>
 }

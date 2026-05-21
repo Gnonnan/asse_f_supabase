@@ -1,0 +1,25 @@
+<div class="main-container">    
+    <main class="content">
+        <section id="my-meetings" class="history-controls">
+            <h2>Mes réunions</h2>
+            <div class="search-bar">
+                <i class='bx bx-search'></i>
+                <input type="text" [(ngModel)]="searchInput" placeholder="search" (keyup.enter)="loadMeetings()">
+            </div>
+            <div class="view-toggles">
+                <p #view class="view" (click)="toggleView()">List</p>
+            </div>
+        </section>
+
+        <!-- Grille de cartes -->
+        <div #grid class="cards-grid">
+            <app-meeting-preview 
+                *ngFor="let meeting of meetings; trackBy: trackById" 
+                [meeting]="meeting" 
+                [showDelete]="true"
+                (select)="navigate($event)"
+                (delete)="onDeleteMeeting($event)">
+            </app-meeting-preview>
+        </div>
+    </main>
+</div>

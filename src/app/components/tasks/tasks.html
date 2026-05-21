@@ -1,0 +1,82 @@
+<div class="main-container">
+    <main class="content">
+        <section class="page-header">
+            <h2>Tâches en cours</h2>
+            <button class="btn-refresh" (click)="loadTasks()" [disabled]="isLoading">
+                <i class='bx bx-refresh' [class.bx-spin]="isLoading"></i> Actualiser
+            </button>
+        </section>
+
+        <!-- Loader -->
+        <div class="loader-container" *ngIf="isLoading">
+            <div class="spinner"></div>
+            <p>Chargement des tâches...</p>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" *ngIf="!isLoading && tasks.length === 0">
+            <i class='bx bx-check-double-circle'></i>
+            <p>Toutes les tâches sont terminées !</p>
+            <span>Toutes vos réunions ont un audio, une transcription et un rapport complets.</span>
+        </div>
+
+        <!-- Tasks list -->
+        <div class="tasks-list" *ngIf="!isLoading && tasks.length > 0">
+            <div class="task-card" *ngFor="let task of tasks" (click)="resumeTask(task)">
+                <div class="task-header">
+                    <div class="meeting-info">
+                        <h3>{{ task.meeting?.title || 'Réunion sans titre' }}</h3>
+                        <span class="task-date">Créée le {{ formatDate(task.created_at) }}</span>
+                    </div>
+                    <div class="task-header-actions">
+                        <div class="progress-badge" [style.background-color]="getTaskProgress(task) > 33 ? '#3448F91A' : '#ff4d4d1A'" [style.color]="getTaskProgress(task) > 33 ? 'var(--accent)' : '#ff4d4d'">
+                            Progress: {{ getTaskProgress(task) }}%
+                        </div>
+                        <button class="btn-cancel-task" (click)="cancelTask($event, task)" title="Annuler et supprimer">
+                            <i class='bx bx-trash'></i> Annuler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" [style.width.%]="getTaskProgress(task)" [style.background-color]="getTaskProgress(task) > 33 ? 'var(--accent)' : '#ff4d4d'"></div>
+                </div>
+
+                <div class="steps-grid">
+                    <!-- Step 1: Audio -->
+                    <div class="step-item" [class.completed]="task.has_audio">
+                        <div class="step-icon">
+                            <i class='bx' [ngClass]="task.has_audio ? 'bx-check-circle' : 'bx-x-circle'"></i>
+                        </div>
+                        <div class="step-text">
+                            <h4>Fichier Audio</h4>
+                            <p>{{ task.has_audio ? 'Téléversé' : 'Non téléversé' }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Transcript -->
+                    <div class="step-item" [class.completed]="task.has_transcript">
+                        <div class="step-icon">
+                            <i class='bx' [ngClass]="task.has_transcript ? 'bx-check-circle' : 'bx-x-circle'"></i>
+                        </div>
+                        <div class="step-text">
+                            <h4>Transcription</h4>
+                            <p>{{ task.has_transcript ? 'Générée' : 'En attente...' }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Report -->
+                    <div class="step-item" [class.completed]="task.has_report">
+                        <div class="step-icon">
+                            <i class='bx' [ngClass]="task.has_report ? 'bx-check-circle' : 'bx-x-circle'"></i>
+                        </div>
+                        <div class="step-text">
+                            <h4>Rapport de réunion</h4>
+                            <p>{{ task.has_report ? 'Créé' : 'En attente...' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

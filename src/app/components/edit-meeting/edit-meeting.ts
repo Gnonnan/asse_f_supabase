@@ -83,6 +83,7 @@ export class EditMeeting {
     console.log('Saving changes for meeting:', this.meeting.id);
     try {
       const result = await this.apiBase.updateMeeting(this.meeting.id, {
+        title: this.meeting.title,
         report_text: this.reportContent,
         updated_at: new Date().toISOString()
       });

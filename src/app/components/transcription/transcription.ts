@@ -1,12 +1,11 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NwRData } from '../../services/shared/nw-r-data';
 import { Assembly } from '../../services/assembly/assembly';
 import { NotificationService } from '../../services/notification/notification.service';
 import { MeetingProcessorService } from '../../services/meeting-processor/meeting-processor.service';
 import { Router } from '@angular/router';
 import { Location, CommonModule, isPlatformBrowser } from '@angular/common';
-import { Inject, PLATFORM_ID } from '@angular/core';
+import { Inject, PLATFORM_ID, HostListener } from '@angular/core';
 import { CKEditorModule, ChangeEvent } from '@ckeditor/ckeditor5-angular';
 // Import dynamique utilisé dans ngOnInit pour éviter les erreurs SSR window is not defined
 // import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
@@ -50,7 +49,6 @@ export class Transcription implements OnInit {
   };
 
   constructor(
-    private nwrdata: NwRData,
     private assembly: Assembly,
     private notificationService: NotificationService,
     private processor: MeetingProcessorService,
@@ -109,15 +107,36 @@ export class Transcription implements OnInit {
     }
   }
 
-  sendData() {
+  async sendData() {
     this.allowNavigation = true;
-    const nw_re_obj = { nom_reunion: this.nom_reunion, audio: this.audio, transcriptionText: this.transcriptionText};
-    this.nwrdata.setData(nw_re_obj);
-    this.router.navigate(['/report']);
+    this.isLoading = true;
+    try {
+      await this.processor.updateTranscript(this.transcription);
+      this.router.navigate(['/report']);
+    } catch (err) {
+      console.error('Error updating transcript:', err);
+    } finally {
+      this.isLoading = false;
+      this.cdr.detectChanges();
+    }
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  unloadNotification($event: any) {
+    if (this.processor.isAudioUploading) {
+      $event.returnValue = "L'audio est en cours de téléversement. Si vous fermez ou actualisez la page, le transfert sera annulé et la réunion sera supprimée.";
+    }
+  }
+
+  @HostListener('window:unload', ['$event'])
+  unloadHandler($event: any) {
+    if (this.processor.isAudioUploading) {
+      this.processor.cleanupUnfinishedMeeting();
+    }
   }
 
   canDeactivate(): boolean {
-    return true; // Background processing is enabled
+    return true; // Les liens internes de l'application continuent l'upload en arrière-plan sans blocage
   }
 
   goBack() {

@@ -1,5 +1,15 @@
-<div class="card" (click)="onClick()">
-    <h3>{{ meeting.title }}</h3>
+<div class="card" [class.incomplete]="isIncomplete" (click)="onClick()">
+    <div class="card-header">
+        <div class="header-title">
+            <h3>{{ meeting.title }}</h3>
+            <span class="status-badge" *ngIf="isIncomplete">
+                <i class='bx bx-loader-alt bx-spin'></i> En cours
+            </span>
+        </div>
+        <button *ngIf="showDelete" class="btn-delete" (click)="onDelete($event)" title="Supprimer cette réunion">
+            <i class='bx bx-trash'></i>
+        </button>
+    </div>
     <div class="card-footer">
         <span class="modified-label" *ngIf="meeting.updated_at && meeting.updated_at !== meeting.created_at">
             Modifié le {{ meeting.updated_at | date:'dd/MM/yyyy' }} à {{ meeting.updated_at | date:'HH:mm' }}

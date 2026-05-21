@@ -8,8 +8,20 @@
         <i class='bx bx-plus-circle'></i> <span>Nouvelle Réunion</span>
       </a>
   
-      <a [routerLink]="['/history']" routerLinkActive="active">
-        <i class='bx bx-time-five'></i> <span>Historique</span>
+      <a [routerLink]="['/my-meetings']" routerLinkActive="active">
+        <i class='bx bx-time-five'></i> <span>Mes réunions</span>
+      </a>
+
+      <a [routerLink]="['/folders']" routerLinkActive="active">
+        <i class='bx bx-folder'></i> <span>Dossiers</span>
+      </a>
+
+      <a [routerLink]="['/tasks']" routerLinkActive="active" class="nav-link-tasks">
+        <i class='bx bx-list-check'></i> 
+        <span>Tâches</span>
+        <span class="tasks-badge" *ngIf="(meetingProcessor.incompleteTasksCount$ | async) || 0 > 0">
+          {{ meetingProcessor.incompleteTasksCount$ | async }}
+        </span>
       </a>
   
       <a [routerLink]="['/notif']" routerLinkActive="active" class="nav-link-notif">

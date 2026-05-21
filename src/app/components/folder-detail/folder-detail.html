@@ -1,0 +1,86 @@
+<div class="main-container">
+    <main class="content">
+        <!-- Back + Title -->
+        <section class="page-header">
+            <div class="header-left">
+                <button class="btn-back" (click)="goBack()">
+                    <i class='bx bx-arrow-back'></i>
+                </button>
+                <div *ngIf="folder">
+                    <h2><i class='bx bx-folder'></i> {{ folder.name }}</h2>
+                    <span class="folder-meta">{{ meetings.length }} réunion{{ meetings.length !== 1 ? 's' : '' }} · Créé le {{ formatDate(folder.created_at) }}</span>
+                </div>
+            </div>
+            <button class="btn-add" (click)="openAddModal()">
+                <i class='bx bx-plus'></i>
+                Ajouter une réunion
+            </button>
+        </section>
+
+        <!-- Empty state -->
+        <div class="empty-state" *ngIf="meetings.length === 0">
+            <i class='bx bx-file'></i>
+            <p>Ce dossier est vide</p>
+            <span>Ajoutez des réunions à ce dossier pour les organiser</span>
+            <button class="btn-add-empty" (click)="openAddModal()">
+                Ajouter une réunion
+            </button>
+        </div>
+
+        <!-- Meetings list -->
+        <div class="meetings-list" *ngIf="meetings.length > 0">
+            <div class="meeting-item" *ngFor="let meeting of meetings" [class.incomplete]="!meeting.report_text || meeting.report_text.trim() === ''">
+                <div class="meeting-info" (click)="navigateToMeeting(meeting)">
+                    <div class="meeting-icon">
+                        <i class='bx bx-file-blank'></i>
+                    </div>
+                    <div>
+                        <div class="meeting-title-container">
+                            <h3>{{ meeting.title }}</h3>
+                            <span class="status-badge" *ngIf="!meeting.report_text || meeting.report_text.trim() === ''">
+                                <i class='bx bx-loader-alt bx-spin'></i> En cours
+                            </span>
+                        </div>
+                        <span class="meeting-date">{{ formatDate(meeting.created_at) }}</span>
+                    </div>
+                </div>
+                <button class="btn-remove" title="Retirer du dossier" (click)="removeMeeting(meeting.id)">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Add Meeting Modal -->
+<div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Ajouter une réunion</h3>
+            <button class="btn-close" (click)="closeAddModal()">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+
+        <div class="modal-search">
+            <i class='bx bx-search'></i>
+            <input type="text" [(ngModel)]="searchQuery" placeholder="Rechercher une réunion...">
+        </div>
+
+        <div class="modal-list">
+            <div class="modal-empty" *ngIf="filteredMeetings.length === 0">
+                <p>Aucune réunion disponible</p>
+            </div>
+            <div class="modal-item" *ngFor="let meeting of filteredMeetings" (click)="addMeeting(meeting.id)">
+                <div class="modal-item-icon">
+                    <i class='bx bx-file-blank'></i>
+                </div>
+                <div class="modal-item-info">
+                    <h4>{{ meeting.title }}</h4>
+                    <span>{{ formatDate(meeting.created_at) }}</span>
+                </div>
+                <i class='bx bx-plus-circle modal-item-add'></i>
+            </div>
+        </div>
+    </div>
+</div>

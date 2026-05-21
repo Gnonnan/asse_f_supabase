@@ -22,7 +22,7 @@ export class Notif implements OnInit {
   }
 
   ngOnInit(): void {
-    this.notificationService.refreshNotifications();
+    this.notificationService.markAllAsRead();
   }
 
   markAsRead(notif: AppNotification) {

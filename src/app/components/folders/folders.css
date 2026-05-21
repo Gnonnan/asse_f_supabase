@@ -1,0 +1,368 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.main-container {
+    width: 50%;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    margin-left: 25%;
+    margin-right: 25%;
+    min-height: 100vh;
+    display: flex;
+    flex: 1;
+    padding: 20px 26px;
+    gap: 40px;
+}
+
+.content {
+    flex: 1;
+}
+
+/* PAGE HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.btn-create {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+.btn-create:hover {
+    background-color: #2b3eb1;
+    transform: translateY(-1px);
+}
+
+.btn-create i {
+    font-size: 18px;
+}
+
+/* CREATE FOLDER INPUT */
+.create-folder-bar {
+    margin-bottom: 24px;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.create-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.create-input-group i {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.create-input-group input {
+    flex: 1;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.create-input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.btn-confirm {
+    width: 36px;
+    height: 26px;
+    border-radius: 8px;
+    background-color: var(--accent);
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.btn-confirm:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-confirm i {
+    font-size: 20px;
+    color: white;
+}
+
+.btn-cancel {
+    width: 36px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border-input);
+    background-color: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-cancel i {
+    font-size: 20px;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 64px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.empty-state span {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* FOLDERS GRID */
+.folders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.folder-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+/* FOLDER CONTENT (normal display) */
+.folder-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+}
+
+.folder-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--bg-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.folder-icon i {
+    font-size: 24px;
+    color: var(--accent);
+}
+
+.folder-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.folder-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.folder-date {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ACTIONS */
+.folder-actions {
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.folder-content:hover .folder-actions {
+    opacity: 1;
+}
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-action:hover {
+    background-color: var(--bg-input-focus);
+    color: var(--text-primary);
+}
+
+.btn-action.btn-danger:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* FOLDER EDIT (rename mode) */
+.folder-edit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+.folder-edit i {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.folder-edit .btn-confirm i {
+    font-size: 22px;
+    color: white;
+}
+
+.folder-edit input {
+    flex: 1;
+    width: 30%;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--accent);
+    padding: 4px 0;
+}
+
+/* DELETE CONFIRMATION */
+.folder-delete-confirm {
+    padding: 20px;
+    text-align: center;
+}
+
+.folder-delete-confirm p {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-delete-yes {
+    padding: 8px 16px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-delete-yes:hover {
+    background-color: #b91c1c;
+}
+
+.btn-delete-no {
+    padding: 8px 16px;
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-delete-no:hover {
+    background-color: var(--bg-card-hover);
+    color: var(--text-primary);
+}
+
+@media (max-width: 1000px) {
+    .main-container {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 20px 16px;
+    }
+    .folders-grid {
+        grid-template-columns: 1fr;
+    }
+}

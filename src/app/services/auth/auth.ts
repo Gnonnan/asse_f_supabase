@@ -53,6 +53,14 @@ export class Auth {
     };
   }
 
+  async resetPasswordForEmail(email: string) {
+    return await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: typeof window !== 'undefined' 
+        ? window.location.origin + '/reset-password' 
+        : 'http://localhost:4200/reset-password'
+    });
+  }
+
   async waitForSession() {
     let session = null;
     

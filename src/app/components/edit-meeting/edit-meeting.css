@@ -16,11 +16,38 @@
     margin-block: 52px 20px;
 }
 
+.header-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
 .edit-header h1 {
     font-size: 24px;
     color: var(--text-secondary);
     font-weight: bold;
-    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.title-input {
+    font-size: 24px;
+    color: var(--text-primary);
+    font-weight: bold;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 2px dashed var(--border-input);
+    padding: 4px 8px;
+    width: 100%;
+    max-width: 500px;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+    border-radius: 4px 4px 0 0;
+}
+
+.title-input:focus {
+    border-bottom: 2px solid var(--accent);
+    background-color: var(--bg-input);
 }
 
 .header-actions {

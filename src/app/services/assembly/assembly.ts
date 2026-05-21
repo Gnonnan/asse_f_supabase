@@ -9,7 +9,7 @@ export class Assembly {
 
   constructor() {}
 
-  sendAudio(file: File) {
+  sendAudio(file: File, meetingId: number) {
     const filePath = `transcribe/${Date.now()}_${file.name}`;
 
     return from(supabase.storage.from('meetings').upload(filePath, file)).pipe(
@@ -17,9 +17,20 @@ export class Assembly {
         if (uploadRes.error) throw uploadRes.error;
         
         return from(supabase.functions.invoke('transcribe', {
-          body: { filePath: uploadRes.data.path },
+          body: { filePath: uploadRes.data.path, meetingId },
         }));
       }),
+      map(response => {
+        if (response.error) throw response.error;
+        return response.data;
+      })
+    );
+  }
+
+  transcribeExistingAudio(filePath: string, meetingId: number) {
+    return from(supabase.functions.invoke('transcribe', {
+      body: { filePath, meetingId },
+    })).pipe(
       map(response => {
         if (response.error) throw response.error;
         return response.data;

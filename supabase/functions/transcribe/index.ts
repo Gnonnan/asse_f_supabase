@@ -14,8 +14,8 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { filePath } = await req.json()
-    console.log(`[Transcribe] Processing filePath: ${filePath}`)
+    const { filePath, meetingId } = await req.json()
+    console.log(`[Transcribe] Processing filePath: ${filePath}, meetingId: ${meetingId}`)
 
     if (!filePath) {
       throw new Error('No filePath provided')
@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
       throw new Error('ASSEMBLYAI_API_KEY is not configured')
     }
 
-    alert("Statut: planifié")
+    console.log("Statut: planifié")
 
     const client = new AssemblyAI({ apiKey })
 
@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
       speaker_labels: true,
     })
 
-    alert("Statut: en cours")
+    console.log("Statut: en cours")
     
     console.log(`[Transcribe] Transcription status: ${transcript.status}`)
 
@@ -82,6 +82,20 @@ Deno.serve(async (req: Request) => {
       }
     } else {
       formattedTranscription = transcript.text || ""
+    }
+
+    if (meetingId) {
+      console.log(`[Transcribe] Saving transcription to database for meeting ID: ${meetingId}`)
+      const { error: updateError } = await supabaseAdmin
+        .from('meeting')
+        .update({ transcript_text: formattedTranscription })
+        .eq('id', Number(meetingId))
+
+      if (updateError) {
+        console.error(`[Transcribe] Error updating meeting transcription: ${updateError.message}`)
+      } else {
+        console.log(`[Transcribe] Successfully saved transcription to database for meeting ID: ${meetingId}`)
+      }
     }
 
     // 3. Optionnel : Supprimer le fichier après traitement

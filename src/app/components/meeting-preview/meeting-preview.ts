@@ -18,9 +18,16 @@ export class MeetingPreview {
     updated_at?: string;
   };
 
+  @Input() showDelete: boolean = false;
+
   @Output() select = new EventEmitter<any>();
+  @Output() delete = new EventEmitter<any>();
 
   constructor(private sanitizer: DomSanitizer) {}
+
+  get isIncomplete(): boolean {
+    return !this.meeting.report_text || this.meeting.report_text.trim() === '';
+  }
 
   formatText(text: string): SafeHtml {
     const formatted = text.replace(/\n/g, '<br>');
@@ -28,6 +35,14 @@ export class MeetingPreview {
   }
 
   onClick() {
+    if (this.isIncomplete) {
+      return;
+    }
     this.select.emit(this.meeting.id);
+  }
+
+  onDelete(event: Event) {
+    event.stopPropagation();
+    this.delete.emit(this.meeting.id);
   }
 }

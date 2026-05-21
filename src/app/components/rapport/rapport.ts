@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { NwRData } from '../../services/shared/nw-r-data';
 import { Gemini } from '../../services/gemini/gemini';
 import { NotificationService } from '../../services/notification/notification.service';
 import { MeetingProcessorService } from '../../services/meeting-processor/meeting-processor.service';
@@ -52,7 +51,6 @@ export class Rapport {
   private allowNavigation = false;
 
   constructor(
-    private nwrdata: NwRData, 
     private gemini: Gemini,
     private notificationService: NotificationService,
     private processor: MeetingProcessorService,
@@ -186,14 +184,50 @@ export class Rapport {
     }
 
     try {
-      const data = await this.apiBase.insertMeeting({ 
-        title: this.nom_reunion, 
-        transcript_text: this.transcriptionText, 
-        report_text: this.rapport, 
-        creator_id: this.creator_id
-      });
+      let meetingData = null;
 
-      if (data) {
+      if (this.processor.currentMeetingId) {
+        // Meeting already inserted, just update the final transcript and report text
+        meetingData = await this.apiBase.updateMeeting(this.processor.currentMeetingId, {
+          title: this.nom_reunion,
+          transcript_text: this.transcriptionText,
+          report_text: this.rapport
+        });
+      } else {
+        // Fallback if no currentMeetingId is set
+        let audioUrl = '';
+        const audioFile = this.processor.currentAudioFile;
+        
+        if (audioFile && data.session) {
+          const fileName = `${data.session.user.id}/${Date.now()}_${audioFile.name}`;
+          const { data: uploadData, error: uploadError } = await supabase.storage
+            .from('meetings')
+            .upload(fileName, audioFile);
+
+          if (uploadError) {
+            console.error('Audio upload error:', uploadError);
+          } else if (uploadData) {
+            const { data: urlData } = supabase.storage
+              .from('meetings')
+              .getPublicUrl(uploadData.path);
+            audioUrl = urlData.publicUrl;
+          }
+        }
+
+        meetingData = await this.apiBase.insertMeeting({ 
+          title: this.nom_reunion, 
+          transcript_text: this.transcriptionText, 
+          report_text: this.rapport, 
+          creator_id: this.creator_id,
+          audio_url: audioUrl || null
+        });
+      }
+
+      if (meetingData) {
+        // Refresh tasks count
+        this.processor.refreshIncompleteTasksCount();
+        this.notificationService.pushNotification('task', `La réunion "${this.nom_reunion}" a été enregistrée avec succès.`);
+        this.processor.reset();
         this.router.navigate(['/acceuil']);
       }
 

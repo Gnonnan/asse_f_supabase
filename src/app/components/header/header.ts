@@ -65,6 +65,49 @@ export class Header implements OnInit {
     this.isPasswordModalOpen = false;
   }
 
+  async triggerForgotPassword(): Promise<void> {
+    this.passwordError = '';
+    this.passwordSuccess = false;
+
+    let email = this.userData?.email;
+    if (!email) {
+      try {
+        const user = await this.auth.getUser();
+        email = user?.email;
+      } catch (err) {
+        this.passwordError = "Impossible de récupérer votre adresse email.";
+        return;
+      }
+    }
+
+    if (!email) {
+      this.passwordError = "Adresse email introuvable.";
+      return;
+    }
+
+    this.isSubmitting = true;
+    try {
+      const { error } = await this.auth.resetPasswordForEmail(email);
+      this.ngZone.run(() => {
+        if (error) {
+          this.passwordError = error.message || "Erreur lors de l'envoi de l'e-mail de réinitialisation.";
+        } else {
+          this.notificationService.pushNotification('password', `Un e-mail de réinitialisation de mot de passe a été envoyé à ${email}.`);
+          this.closePasswordModal();
+        }
+      });
+    } catch (err) {
+      this.ngZone.run(() => {
+        this.passwordError = "Une erreur est survenue lors de l'envoi du mail.";
+      });
+    } finally {
+      this.ngZone.run(() => {
+        this.isSubmitting = false;
+        this.cdr.detectChanges();
+      });
+    }
+  }
+
   async submitPasswordChange(): Promise<void> {
     if (!this.currentPassword || !this.newPassword || !this.confirmPassword) {
       this.passwordError = 'Veuillez remplir tous les champs.';

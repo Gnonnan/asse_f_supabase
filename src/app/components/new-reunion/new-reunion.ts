@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NwRData } from '../../services/shared/nw-r-data';
 import { MeetingProcessorService } from '../../services/meeting-processor/meeting-processor.service';
 import { Router } from '@angular/router';
 
@@ -24,7 +23,6 @@ export class NewReunion {
   message!: string;
 
   constructor(
-    private nwrdata: NwRData, 
     private router: Router,
     private processor: MeetingProcessorService
   ) {}
@@ -53,14 +51,12 @@ export class NewReunion {
     }
   }
 
-  sendData() {
+  async sendData() {
     if (this.nomReunionInput && this.audioFile){
       const nom_reunion = this.nomReunionInput.trim();
-      const nw_re_obj = { nom_reunion: nom_reunion, audio: this.audioFile, participants: this.participants};
-      this.nwrdata.setData(nw_re_obj); 
       
-      // Start the background process
-      this.processor.startTranscription(nom_reunion, this.participants, this.audioFile);
+      // Await startTranscription so the draft meeting is inserted and currentMeetingId is set
+      await this.processor.startTranscription(nom_reunion, this.participants, this.audioFile);
       
       this.router.navigate(['/transcription']);
     }else{

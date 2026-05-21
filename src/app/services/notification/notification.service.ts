@@ -7,7 +7,7 @@ export interface AppNotification {
   id: number;
   user_id: string;
   message: string;
-  type: 'transcription' | 'report' | 'password' | 'edit';
+  type: 'transcription' | 'report' | 'password' | 'edit' | 'folder' | 'task';
   is_read: boolean;
   created_at: string;
 }
@@ -71,6 +71,18 @@ export class NotificationService {
       await this.refreshNotifications();
     } catch (error) {
       console.error('Error marking notification as read:', error);
+    }
+  }
+
+  async markAllAsRead() {
+    const user = await this.auth.getUser();
+    if (user) {
+      try {
+        await this.apiBase.markAllNotificationsAsRead(user.id);
+        await this.refreshNotifications();
+      } catch (error) {
+        console.error('Error marking all notifications as read:', error);
+      }
     }
   }
 }

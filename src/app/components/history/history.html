@@ -1,7 +1,7 @@
 <div class="main-container">    
     <main class="content">
         <section id="history" class="history-controls">
-            <h2>Historique</h2>
+            <h2>Mes réunions</h2>
             <div class="search-bar">
                 <i class='bx bx-search'></i>
                 <input type="text" [(ngModel)]="searchInput" placeholder="search" (keyup.enter)="loadMeetings()">
@@ -16,7 +16,9 @@
             <app-meeting-preview 
                 *ngFor="let meeting of meetings; trackBy: trackById" 
                 [meeting]="meeting" 
-                (select)="navigate($event)">
+                [showDelete]="true"
+                (select)="navigate($event)"
+                (delete)="onDeleteMeeting($event)">
             </app-meeting-preview>
         </div>
     </main>

@@ -78,4 +78,16 @@ export class History {
     this.grid.nativeElement.classList.toggle('cards-grid-2');
     this.grid.nativeElement.classList.toggle('cards-grid');
   }
+
+  async onDeleteMeeting(id: any) {
+    if (confirm("Êtes-vous sûr de vouloir supprimer cette réunion ? Cette action est irréversible.")) {
+      try {
+        await this.apiBase.deleteMeeting(id);
+        await this.loadMeetings();
+      } catch (error) {
+        console.error('Erreur lors de la suppression de la réunion:', error);
+        alert('Une erreur est survenue lors de la suppression.');
+      }
+    }
+  }
 }

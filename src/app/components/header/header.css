@@ -300,3 +300,17 @@ header {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+.forgot-password-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+    transition: opacity 0.2s;
+}
+
+.forgot-password-link:hover {
+    opacity: 0.8;
+}
