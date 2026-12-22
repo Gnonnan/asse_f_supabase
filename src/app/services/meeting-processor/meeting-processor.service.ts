@@ -35,6 +35,11 @@ export class MeetingProcessorService {
   isAudioUploading$ = this.isAudioUploadingSubject.asObservable();
   isAudioUploading = false;
 
+  /** Emits user-facing error messages (e.g. service unavailable) for UI toasts */
+  private reportErrorSubject = new BehaviorSubject<string>('');
+  reportError$ = this.reportErrorSubject.asObservable();
+
+
   currentMeetingId: number | null = null;
   currentMeetingName: string = '';
   currentParticipants: string[] = [];
@@ -193,7 +198,16 @@ export class MeetingProcessorService {
       },
       error: (err) => {
         console.error('Report error:', err);
-        this.statusSubject.next('error');
+
+        // Show a user-friendly message when the generation service is temporarily overloaded
+        if (err?.code === 'service_unavailable' || err?.message?.includes('temporairement')) {
+          const msg = 'Le service de génération est temporairement surchargé. Merci de réessayer dans quelques instants.';
+          this.reportErrorSubject.next(msg);
+          this.notificationService.pushNotification('report', msg);
+          this.statusSubject.next('idle'); // allow the user to retry
+        } else {
+          this.statusSubject.next('error');
+        }
       }
     });
   }

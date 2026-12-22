@@ -15,7 +15,19 @@ export class Gemini {
     })).pipe(
       map(response => {
         if (response.error) throw response.error;
-        return response.data;
+
+        // The Edge Function may return a structured error inside the data payload
+        // (e.g. when Gemini is unavailable after retry exhaustion → 503)
+        const data = response.data;
+        if (data?.error === 'service_unavailable') {
+          const err: any = new Error(
+            data.message || 'Le service de génération est temporairement indisponible.'
+          );
+          err.code = 'service_unavailable';
+          throw err;
+        }
+
+        return data;
       })
     );
   }

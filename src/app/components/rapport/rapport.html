@@ -1,4 +1,6 @@
 <div class="container" *ngIf="rapport">
+
+
     <!-- Header avec le titre et l'icône -->
     <header class="header">
         <h1>Rapport</h1>
@@ -35,6 +37,16 @@
     </footer>
 </div>
 
+<!-- Error visible instead of loading state -->
 <div class="container loader" *ngIf="!rapport">
-    Chargement en cours...
+    <div class="error-center" *ngIf="errorMessage">
+        <svg class="error-icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <p>{{ errorMessage }}</p>
+        <button class="btn btn-next btn-padding" style="margin-top: 15px;" (click)="retryReport()">Réessayer</button>
+    </div>
+    <span *ngIf="!errorMessage" style="margin: auto;">Chargement en cours...</span>
 </div>

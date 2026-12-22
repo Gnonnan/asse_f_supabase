@@ -158,3 +158,109 @@ button {
 .active {
   background-color: rgb(0, 149, 255);
 }
+
+/* Error toast banner */
+.error-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border: 1px solid #ffb74d;
+    border-left: 4px solid #f57c00;
+    border-radius: 8px;
+    color: #e65100;
+    font-size: 14px;
+    line-height: 1.5;
+    animation: toastSlideIn 0.35s ease-out;
+}
+
+.error-toast-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+}
+
+.error-toast-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    stroke: #f57c00;
+}
+
+.error-toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.error-toast-retry {
+    padding: 6px 14px;
+    background-color: #f57c00;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.error-toast-retry:hover {
+    background-color: #e65100;
+}
+
+.error-toast-dismiss {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #bf360c;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.error-toast-dismiss:hover {
+    background-color: rgba(191, 54, 12, 0.1);
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Centered Error Message */
+.error-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #e65100;
+    gap: 15px;
+    margin: auto;
+}
+
+.error-icon-large {
+    width: 64px;
+    height: 64px;
+    stroke: #f57c00;
+    margin-bottom: 10px;
+}

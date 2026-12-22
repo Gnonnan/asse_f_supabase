@@ -1,3 +1,4 @@
+<div class="sidebar-backdrop" *ngIf="!sidebarService.isCollapsed" (click)="sidebarService.toggleSidebar()"></div>
 <aside class="sidebar" [class.collapsed]="sidebarService.isCollapsed">
    <nav>
       <a [routerLink]="['/acceuil']" routerLinkActive="active">

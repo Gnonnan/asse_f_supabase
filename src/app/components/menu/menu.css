@@ -139,3 +139,32 @@ a:hover:not(.active) {
     top: 2px;
     right: 2px;
 }
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+
+@media (max-width: 1003px) {
+    .sidebar {
+        transform: translateX(0);
+        z-index: 9999;
+        border-right: none;
+        background-color: var(--bg-primary); /* Ensure background is solid so content doesn't show through */
+    }
+    
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 220px; /* Keep width so animation slides it out entirely */
+    }
+
+    .sidebar-backdrop {
+        display: block;
+    }
+}

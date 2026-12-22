@@ -25,6 +25,7 @@ export class Rapport {
   rapport: string = '';
   isBrowser: boolean;
   isDropdownOpen: boolean = false;
+  errorMessage: string = '';
 
   public Editor: any;
   public editorConfig = {
@@ -88,8 +89,18 @@ export class Rapport {
     });
 
     this.processor.status$.subscribe(status => {
-      // We can use a local isLoading if needed
+      // Clear error banner when generation restarts successfully
+      if (status === 'reporting') {
+        this.errorMessage = '';
+      }
       this.cdr.detectChanges();
+    });
+
+    // Display a toast when Gemini service is temporarily unavailable
+    this.processor.reportError$.subscribe(msg => {
+      if (msg) {
+        this.showTemporaryError(msg);
+      }
     });
 
     this.nom_reunion = this.processor.currentMeetingName;
@@ -97,6 +108,22 @@ export class Rapport {
 
     if (!this.nom_reunion && !this.rapport) {
       this.router.navigate(['/new-reunion']);
+    }
+  }
+
+  dismissError() {
+    this.errorMessage = '';
+  }
+
+  showTemporaryError(message: string) {
+    this.errorMessage = message;
+    this.cdr.detectChanges();
+  }
+
+  retryReport() {
+    this.errorMessage = '';
+    if (this.transcriptionText) {
+      this.processor.generateReport(this.transcriptionText as string);
     }
   }
 
