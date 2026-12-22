@@ -35,9 +35,14 @@
 }
 
 .edit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 24px;
     height: 24px;
     margin-left: 15px;
+    padding: 0;
+    background: transparent;
     color: var(--accent); /* Bleu de l'icône */
     cursor: pointer;
 }
